@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeGuard — Your Trading Guard</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#10b981; --primary-dark:#059669; --danger:#ef4444; --warning:#f59e0b;
+  --dark-bg:#0a0a0b; --dark-card:#131316; --dark-elevated:#1a1a1f; --dark-border:#1f1f23;
+}
+*{font-family:'Inter',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+body{background:var(--dark-bg);color:#fff}
+.grad-text{background:linear-gradient(135deg,#10b981 0%,#34d399 50%,#6ee7b7 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.glow-green{box-shadow:0 0 40px rgba(16,185,129,.25)}
+.hide{display:none!important}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--dark-bg)}
+::-webkit-scrollbar-thumb{background:var(--dark-border);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#10b981}
+
+/* ---------- Landing ---------- */
+.terminal{background:linear-gradient(180deg,#1a1a1f 0%,#0f0f12 100%);border:1px solid #2a2a30}
+.t-dot{width:12px;height:12px;border-radius:50%}
+.pbar{height:6px;border-radius:3px;background:#1f1f23;overflow:hidden}
+.pfill{height:100%;border-radius:3px;transition:width .5s ease}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float-an{animation:float 4s ease-in-out infinite}
+@keyframes pulseG{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.4)}50%{box-shadow:0 0 0 15px rgba(16,185,129,0)}}
+.pulse-g{animation:pulseG 2s infinite}
+.scroll-c{overflow:hidden}
+.scroll-in{display:flex;animation:scrollX 40s linear infinite}
+.scroll-in:hover{animation-play-state:paused}
+.scroll-in-rev{display:flex;animation:scrollXrev 40s linear infinite}
+.scroll-in-rev:hover{animation-play-state:paused}
+@keyframes scrollX{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes scrollXrev{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item.active .faq-a{max-height:400px}
+.faq-item.active .faq-i{transform:rotate(45deg)}
+.faq-i{transition:transform .3s}
+.rule-card{transition:all .3s ease}
+.rule-card:hover{transform:translateY(-4px);border-color:#10b981}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.trade-log-item{opacity:0;animation:slideIn .5s ease forwards}
+
+/* ---------- App ---------- */
+.side-link{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;color:#a1a1aa;font-size:14px;font-weight:500;transition:all .2s;cursor:pointer;border:1px solid transparent}
+.side-link:hover{color:#fff;background:#131316}
+.side-link.active{color:#10b981;background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.25)}
+.stat-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:16px;padding:20px;transition:border-color .2s}
+.stat-card:hover{border-color:#2a2a30}
+.tg-toggle{position:relative;width:44px;height:24px;background:#2a2a30;border-radius:99px;cursor:pointer;transition:background .2s;flex-shrink:0;border:none}
+.tg-toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#71717a;transition:all .2s}
+.tg-toggle.on{background:rgba(16,185,129,.25)}
+.tg-toggle.on::after{left:23px;background:#10b981}
+.tg-toggle:disabled{opacity:.4;cursor:not-allowed}
+.tg-input{background:#0f0f12;border:1px solid #2a2a30;border-radius:8px;padding:6px 10px;color:#fff;font-size:13px;width:100%;outline:none;transition:border-color .2s}
+.tg-input:focus{border-color:#10b981}
+select.tg-input{appearance:none;cursor:pointer}
+.btn-primary{background:#10b981;color:#fff;font-weight:600;border-radius:10px;padding:10px 20px;transition:all .2s;font-size:14px;cursor:pointer;border:none}
+.btn-primary:hover{background:#059669}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{border:1px solid #2a2a30;color:#d4d4d8;font-weight:500;border-radius:10px;padding:10px 20px;transition:all .2s;font-size:14px;cursor:pointer;background:transparent}
+.btn-ghost:hover{border-color:#3f3f46;color:#fff}
+.btn-danger{border:1px solid rgba(239,68,68,.3);color:#f87171;font-weight:500;border-radius:10px;padding:8px 16px;transition:all .2s;font-size:13px;cursor:pointer;background:rgba(239,68,68,.08)}
+.btn-danger:hover{background:rgba(239,68,68,.15)}
+.tag{font-size:10px;font-weight:700;letter-spacing:.05em;padding:3px 8px;border-radius:6px;text-transform:uppercase}
+.tag-green{background:rgba(16,185,129,.12);color:#34d399}
+.tag-red{background:rgba(239,68,68,.12);color:#f87171}
+.tag-yellow{background:rgba(245,158,11,.12);color:#fbbf24}
+.tag-blue{background:rgba(59,130,246,.12);color:#60a5fa}
+.tag-gray{background:rgba(161,161,170,.12);color:#a1a1aa}
+.rule-cfg{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:14px;padding:18px;transition:all .2s}
+.rule-cfg.enabled{border-color:rgba(16,185,129,.3)}
+.rule-cfg .params{opacity:.35;pointer-events:none;transition:opacity .2s}
+.rule-cfg.enabled .params{opacity:1;pointer-events:auto}
+.price-up{color:#34d399}
+.price-down{color:#f87171}
+@keyframes tickerFlash{50%{opacity:.5}}
+.tick-flash{animation:tickerFlash .4s}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.toast{animation:toastIn .25s ease}
+.alert-row{transition:background .2s}
+.alert-row:hover{background:rgba(255,255,255,.02)}
+.cooldown-overlay{position:absolute;inset:0;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.3);border-radius:14px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px);z-index:10}
+canvas{display:block;max-width:100%}
+.modal-bg{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-card{animation:modalIn .25s ease}
+.pos-row{border-bottom:1px solid var(--dark-border);transition:background .2s}
+.pos-row:hover{background:rgba(255,255,255,.02)}
+.ticker-chip{background:#0f0f12;border:1px solid #1f1f23;border-radius:10px;padding:8px 14px;display:flex;align-items:center;gap:10px;min-width:150px}
+.eq-bar{height:4px;background:#1f1f23;border-radius:2px;overflow:hidden}
+.eq-fill{height:100%;border-radius:2px}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ══════════════════════ TOASTS ══════════════════════ -->
+<div id="toasts" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 w-80"></div>
+
+<!-- ══════════════════════ LANDING VIEW ══════════════════════ -->
+<div id="view-landing">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0b]/80 border-b border-[#1f1f23]" style="backdrop-filter:blur(12px)">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <span class="text-xl font-bold">TradeGuard</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#rules" class="text-zinc-400 hover:text-white transition">Rules</a>
+          <a href="#how-it-works" class="text-zinc-400 hover:text-white transition">How It Works</a>
+          <a href="#testimonials" class="text-zinc-400 hover:text-white transition">Reviews</a>
+          <a href="#faq" class="text-zinc-400 hover:text-white transition">FAQ</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="openAuth('login')" class="hidden sm:block text-zinc-400 hover:text-white transition text-sm">Login</button>
+          <button onclick="openAuth('register')" class="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold transition text-sm">Start Free</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-20 px-4 relative overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-2 mb-6">
+            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+            <span class="text-emerald-400 text-sm">Automated risk management for MT5 traders</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">You know your rules.<br><span class="grad-text">Now enforce them.</span></h1>
+          <p class="text-xl text-zinc-400 mb-8 max-w-xl mx-auto lg:mx-0">14 protection rules. Real-time enforcement. Auto-close on breach.<br>No overrides. No emotion. <span class="text-white font-medium">Your account stays alive.</span></p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+            <button onclick="openAuth('register')" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-xl font-semibold text-lg transition glow-green pulse-g flex items-center justify-center gap-2">
+              <span>Start Free Protection</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <a href="#how-it-works" class="w-full sm:w-auto border border-zinc-700 hover:border-zinc-600 text-white px-8 py-4 rounded-xl font-semibold text-lg transition flex items-center justify-center gap-2">
+              <span>See How It Works</span>
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-sm text-zinc-500">
+            <span class="flex items-center gap-1.5"><span class="text-emerald-500">✦</span> MetaTrader 5</span><span class="text-zinc-800">•</span>
+            <span class="flex items-center gap-1.5"><span class="text-emerald-500">✦</span> 24/7 Monitoring</span><span class="text-zinc-800">•</span>
+            <span class="flex items-center gap-1.5"><span class="text-emerald-500">✦</span> 14 Rules Enforced</span><span class="text-zinc-800">•</span>
+            <span class="flex items-center gap-1.5"><span class="text-emerald-500">✦</span> 100% Free</span>
+          </div>
+        </div>
+        <div class="float-an">
+          <div class="terminal rounded-2xl p-6 glow-green">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex gap-2"><div class="t-dot bg-red-500"></div><div class="t-dot bg-yellow-500"></div><div class="t-dot bg-green-500"></div></div>
+              <span class="text-zinc-500 text-sm mono">TradeGuard — XAUUSD</span>
+            </div>
+            <div class="space-y-4">
+              <div class="bg-[#0f0f12] rounded-xl p-4">
+                <div class="flex items-center justify-between mb-2"><span class="text-zinc-400 text-sm">Daily Loss</span><span class="mono text-sm">$120 / $500</span></div>
+                <div class="pbar"><div class="pfill bg-emerald-500" style="width:24%"></div></div>
+                <div class="flex justify-end mt-1.5"><span class="text-emerald-400 text-xs font-bold">SAFE</span></div>
+              </div>
+              <div class="bg-[#0f0f12] rounded-xl p-4">
+                <div class="flex items-center justify-between mb-2"><span class="text-zinc-400 text-sm">Profit Target</span><span class="mono text-sm">$420 / $1,000</span></div>
+                <div class="pbar"><div class="pfill bg-blue-500" style="width:42%"></div></div>
+                <div class="flex justify-end mt-1.5"><span class="text-blue-400 text-xs font-bold">TRACKING</span></div>
+              </div>
+              <div class="bg-[#0f0f12] rounded-xl p-4">
+                <div class="flex items-center justify-between mb-2"><span class="text-zinc-400 text-sm">Max Lot</span><span class="mono text-sm">1.20 / 2.00</span></div>
+                <div class="pbar"><div class="pfill bg-emerald-500" style="width:60%"></div></div>
+                <div class="flex justify-end mt-1.5"><span class="text-emerald-400 text-xs font-bold">SAFE</span></div>
+              </div>
+              <div class="bg-[#0f0f12] rounded-xl p-4">
+                <div class="flex items-center justify-between mb-2"><span class="text-zinc-400 text-sm">News Event</span><span class="mono text-sm">NFP in 22m</span></div>
+                <div class="pbar"><div class="pfill bg-yellow-500" style="width:85%"></div></div>
+                <div class="flex justify-end mt-1.5"><span class="text-yellow-400 text-xs font-bold">ALERT</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section class="py-14 border-y border-[#1f1f23]">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div><div class="text-3xl sm:text-4xl font-extrabold mono">12,482+</div><div class="text-zinc-500 mt-1 text-sm">Accounts Protected</div></div>
+      <div><div class="text-3xl sm:text-4xl font-extrabold mono">$2.4M+</div><div class="text-zinc-500 mt-1 text-sm">Losses Prevented</div></div>
+      <div><div class="text-3xl sm:text-4xl font-extrabold mono">14</div><div class="text-zinc-500 mt-1 text-sm">Protection Rules</div></div>
+      <div><div class="text-3xl sm:text-4xl font-extrabold mono">99.99%</div><div class="text-zinc-500 mt-1 text-sm">Uptime</div></div>
+    </div>
+  </section>
+
+  <!-- Problem / live session -->
+  <section class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-3">Sound familiar?</h2>
+        <p class="text-zinc-400 text-lg">A typical day that starts well… and ends in disaster.</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div class="terminal rounded-2xl overflow-hidden">
+          <div class="bg-[#1a1a1f] px-6 py-4 border-b border-[#2a2a30] flex items-center justify-between">
+            <span class="text-zinc-400 text-sm mono">LIVE SESSION — XAUUSD — Tuesday</span>
+            <span id="demoSessionStatus" class="tag tag-green">SESSION ACTIVE</span>
+          </div>
+          <div class="p-6 space-y-1 min-h-[260px]" id="demoTradingLog"></div>
+        </div>
+        <div class="terminal rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-zinc-400 text-sm mono tracking-wider">EQUITY CURVE</span>
+            <span class="text-2xl font-bold mono text-emerald-400" id="demoEquity">+$0.00</span>
+          </div>
+          <canvas id="demoEquityCanvas" style="width:100%;height:140px"></canvas>
+          <div class="grid grid-cols-4 gap-4 mt-6 text-center">
+            <div><div class="text-zinc-500 text-xs mb-1 uppercase tracking-wider">Trades</div><div class="mono font-semibold" id="demoTrades">0</div></div>
+            <div><div class="text-zinc-500 text-xs mb-1 uppercase tracking-wider">Win Rate</div><div class="mono font-semibold" id="demoWinRate">—</div></div>
+            <div><div class="text-zinc-500 text-xs mb-1 uppercase tracking-wider">Max Lot</div><div class="mono font-semibold" id="demoMaxLot">0.00</div></div>
+            <div><div class="text-zinc-500 text-xs mb-1 uppercase tracking-wider">Emotion</div><div class="mono font-semibold text-emerald-400" id="demoEmotion">Calm</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-12">
+        <p class="text-xl text-zinc-400">It wasn't your strategy. It wasn't the market. <span class="text-white font-semibold">It was you.</span></p>
+        <p class="text-lg text-zinc-500 mt-2">And it will happen again — unless something stops you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Positioning -->
+  <section class="py-20 px-4 bg-[#0d0d0f]">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8">
+      <div class="bg-[#131316] rounded-2xl p-8 border border-[#1f1f23]">
+        <div class="flex items-center gap-2 mb-6"><span class="tag tag-red">Not This</span></div>
+        <div class="space-y-5">
+          <div><div class="font-semibold text-zinc-300 line-through decoration-red-500/40">Signal service or copy trader</div><div class="text-zinc-500 text-sm mt-0.5">We don't tell you what to trade</div></div>
+          <div><div class="font-semibold text-zinc-300 line-through decoration-red-500/40">Trading bot or EA</div><div class="text-zinc-500 text-sm mt-0.5">We don't place trades for you</div></div>
+          <div><div class="font-semibold text-zinc-300 line-through decoration-red-500/40">Strategy or course</div><div class="text-zinc-500 text-sm mt-0.5">We don't teach you how to trade</div></div>
+          <div><div class="font-semibold text-zinc-300 line-through decoration-red-500/40">Broker or prop firm</div><div class="text-zinc-500 text-sm mt-0.5">We don't hold your capital</div></div>
+        </div>
+      </div>
+      <div class="rounded-2xl p-8 border border-emerald-500/30 bg-gradient-to-br from-emerald-500/8 to-transparent">
+        <div class="flex items-center gap-2 mb-6"><span class="tag tag-green">This Is TradeGuard</span></div>
+        <div class="space-y-5">
+          <div><div class="font-semibold">Discipline enforcement system</div><div class="text-zinc-400 text-sm mt-0.5">Rules you set sober, enforced when you're not</div></div>
+          <div><div class="font-semibold">Prop firm survival tool</div><div class="text-zinc-400 text-sm mt-0.5">Stay within challenge rules automatically</div></div>
+          <div><div class="font-semibold">Emotional circuit breaker</div><div class="text-zinc-400 text-sm mt-0.5">Cuts the connection between impulse and execution</div></div>
+          <div><div class="font-semibold">Your account's bodyguard</div><div class="text-zinc-400 text-sm mt-0.5">24/7 protection that never sleeps, never blinks</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section id="rules" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-emerald-400 text-sm font-semibold uppercase tracking-widest">Protection Arsenal</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-3">14 Rules. Zero Compromise.</h2>
+        <p class="text-zinc-400 text-lg max-w-2xl mx-auto">Every rule designed to protect you from yourself when emotions take over.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2 mb-10" id="landingRuleTabs"></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="landingRulesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Who for -->
+  <section class="py-20 px-4 bg-[#0d0d0f]">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-10 text-center">Built for you if…</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="whoForGrid"></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-emerald-400 text-sm font-semibold uppercase tracking-widest">Setup in 3 minutes</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2">From signup to protected in four steps.</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center"><div class="w-16 h-16 bg-emerald-500/15 rounded-2xl flex items-center justify-center mx-auto mb-4"><span class="text-emerald-400 font-extrabold text-2xl mono">01</span></div><h3 class="font-semibold text-lg mb-2">Create Account</h3><p class="text-zinc-500 text-sm">Sign up free. Enter your MT5 broker, server, and login credentials.</p></div>
+        <div class="text-center"><div class="w-16 h-16 bg-emerald-500/15 rounded-2xl flex items-center justify-center mx-auto mb-4"><span class="text-emerald-400 font-extrabold text-2xl mono">02</span></div><h3 class="font-semibold text-lg mb-2">Set Your Rules</h3><p class="text-zinc-500 text-sm">Configure loss limits, margin caps, news blackout, emotional block & more.</p></div>
+        <div class="text-center"><div class="w-16 h-16 bg-emerald-500/15 rounded-2xl flex items-center justify-center mx-auto mb-4"><span class="text-emerald-400 font-extrabold text-2xl mono">03</span></div><h3 class="font-semibold text-lg mb-2">Trade Normally</h3><p class="text-zinc-500 text-sm">Run your strategy. Your rules guard every trade in the background.</p></div>
+        <div class="text-center"><div class="w-16 h-16 bg-emerald-500/15 rounded-2xl flex items-center justify-center mx-auto mb-4"><span class="text-emerald-400 font-extrabold text-2xl mono">04</span></div><h3 class="font-semibold text-lg mb-2">Auto Enforced</h3><p class="text-zinc-500 text-sm">On breach: positions closed, trading blocked. No override. Account saved.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-20 overflow-hidden">
+    <h2 class="text-3xl sm:text-4xl font-bold mb-12 text-center px-4">Traders who stopped losing accounts.</h2>
+    <div class="scroll-c mb-4"><div class="scroll-in" id="testRow1"></div></div>
+    <div class="scroll-c"><div class="scroll-in-rev" id="testRow2"></div></div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 px-4 bg-[#0d0d0f]">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-10 text-center">Common questions.</h2>
+      <div class="space-y-3" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 px-4 relative overflow-hidden">
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto text-center relative">
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-6 leading-tight">How many accounts do you need to blow before you fix discipline?</h2>
+      <p class="text-xl text-zinc-400 mb-10 max-w-2xl mx-auto">Every blown account costs more than protection. Every revenge trade costs more than protection. And right now — protection costs nothing.</p>
+      <button onclick="openAuth('register')" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-10 py-4 rounded-xl font-bold text-lg transition glow-green pulse-g">
+        <span>Start Free — Launch Dashboard</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </button>
+      <p class="text-zinc-500 mt-4 text-sm">10,000% free in this build • No card • 14 rules included</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-4 border-t border-[#1f1f23]">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <span class="text-xl font-bold">TradeGuard</span>
+          </div>
+          <p class="text-zinc-500 text-sm">Your Trading Guard. Protecting MT5 traders from emotional decisions.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider text-zinc-300">Product</h4>
+          <ul class="space-y-2 text-zinc-500 text-sm">
+            <li><a href="#rules" class="hover:text-emerald-400 transition">Protection Rules</a></li>
+            <li><a href="#how-it-works" class="hover:text-emerald-400 transition">How It Works</a></li>
+            <li><button onclick="openAuth('login')" class="hover:text-emerald-400 transition cursor-pointer">Dashboard</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider text-zinc-300">Resources</h4>
+          <ul class="space-y-2 text-zinc-500 text-sm">
+            <li><a href="#faq" class="hover:text-emerald-400 transition">FAQ</a></li>
+            <li><a href="#" class="hover:text-emerald-400 transition">Blog</a></li>
+            <li><a href="#" class="hover:text-emerald-400 transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider text-zinc-300">Connect</h4>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 bg-[#131316] border border-[#1f1f23] rounded-lg flex items-center justify-center text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition" title="X / Twitter"><svg class="w-4.5 h-4.5 w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" class="w-10 h-10 bg-[#131316] border border-[#1f1f23] rounded-lg flex items-center justify-center text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition" title="Telegram"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+            <a href="#" class="w-10 h-10 bg-[#131316] border border-[#1f1f23] rounded-lg flex items-center justify-center text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition" title="Discord"><svg class="w-4.5 h-4.5 w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 00.031.056 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028 14.09 14.09 0 001.226-1.994.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+            <a href="#" class="w-10 h-10 bg-[#131316] border border-[#1f1f23] rounded-lg flex items-center justify-center text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition" title="YouTube"><svg class="w-4.5 h-4.5 w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-[#1f1f23] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-zinc-600 text-sm">© 2024 TradeGuard. All rights reserved.</p>
+        <div class="flex gap-6 text-sm">
+          <a href="#" class="text-zinc-600 hover:text-emerald-400 transition">Privacy Policy</a>
+          <a href="#" class="text-zinc-600 hover:text-emerald-400 transition">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════ APP VIEW ══════════════════════ -->
+<div id="view-app" class="hide min-h-screen lg:flex">
+
+  <!-- Sidebar -->
+  <aside class="hidden lg:flex flex-col w-60 shrink-0 border-r border-[#1f1f23] bg-[#0d0d0f] p-4 fixed inset-y-0 z-40">
+    <div class="flex items-center gap-2 px-2 py-3 mb-4">
+      <div class="w-8 h-8 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <span class="text-lg font-bold">TradeGuard</span>
+    </div>
+    <nav class="space-y-1 flex-1">
+      <div class="side-link active" data-tab="overview"><svg class="w-4.5 h-4.5 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Overview</div>
+      <div class="side-link" data-tab="accounts"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>Accounts</div>
+      <div class="side-link" data-tab="rules"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>Protection Rules <span class="ml-auto text-[10px] bg-emerald-500/15 text-emerald-400 px-1.5 py-0.5 rounded font-bold" id="navRuleCount">0/14</span></div>
+      <div class="side-link" data-tab="monitor"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>Live Monitor</div>
+      <div class="side-link" data-tab="alerts"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>Alerts Log</div>
+      <div class="side-link" data-tab="settings"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Settings</div>
+    </nav>
+    <div class="border-t border-[#1f1f23] pt-3 mt-3">
+      <div class="flex items-center gap-3 px-2 mb-3">
+        <div class="w-9 h-9 bg-emerald-500/15 rounded-lg flex items-center justify-center text-emerald-400 font-bold text-sm" id="sideAvatar">T</div>
+        <div class="min-w-0">
+          <div class="text-sm font-semibold truncate" id="sideName">Trader</div>
+          <div class="text-xs text-emerald-400">Free Plan</div>
+        </div>
+      </div>
+      <button onclick="logout()" class="side-link w-full text-left !text-zinc-500 hover:!text-red-400"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>Logout</button>
+    </div>
+  </aside>
+  <!-- Mobile nav spacer -->
+  <div class="w-60 shrink-0 hidden lg:block"></div>
+
+  <!-- Main -->
+  <main class="flex-1 min-w-0">
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 bg-[#0a0a0b]/85 border-b border-[#1f1f23] px-4 sm:px-6 py-3" style="backdrop-filter:blur(12px)">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <div class="flex lg:hidden items-center gap-2">
+          <div class="w-7 h-7 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+        </div>
+        <select id="accountSelector" class="tg-input !w-auto mono text-xs sm:text-sm" onchange="selectAccount(this.value)"></select>
+        <span id="guardStatus" class="tag tag-gray hidden sm:inline-block">GUARD OFF</span>
+        <div class="flex-1"></div>
+        <div class="hidden md:flex items-center gap-2 mr-2" id="tickerStrip"></div>
+        <button onclick="logout()" class="lg:hidden text-zinc-500 hover:text-red-400 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg></button>
+      </div>
+    </header>
+
+    <!-- Mobile tabs -->
+    <div class="lg:hidden flex gap-1 px-4 py-3 border-b border-[#1f1f23] overflow-x-auto bg-[#0d0d0f]">
+      <button class="mob-tab btn-ghost !py-2 !px-4 text-xs whitespace-nowrap" data-tab="overview">Overview</button>
+      <button class="mob-tab btn-ghost !py-2 !px-4 text-xs whitespace-nowrap" data-tab="accounts">Accounts</button>
+      <button class="mob-tab btn-ghost !py-2 !px-4 text-xs whitespace-nowrap" data-tab="rules">Rules</button>
+      <button class="mob-tab btn-ghost !py-2 !px-4 text-xs whitespace-nowrap" data-tab="monitor">Monitor</button>
+      <button class="mob-tab btn-ghost !py-2 !px-4 text-xs whitespace-nowrap" data-tab="alerts">Alerts</button>
+      <button class="mob-tab btn-ghost !py-2 !px-4 text-xs whitespace-nowrap" data-tab="settings">Settings</button>
+    </div>
+
+    <div class="p-4 sm:p-6 max-w-6xl mx-auto">
+
+      <!-- ═══ TAB: OVERVIEW ═══ -->
+      <div class="app-tab" id="tab-overview">
+        <h1 class="text-2xl font-bold mb-1">Overview</h1>
+        <p class="text-zinc-500 text-sm mb-6">Real-time view of your protected account.</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+          <div class="stat-card"><div class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Balance</div><div class="text-xl sm:text-2xl font-bold mono" id="ovBalance">$0</div></div>
+          <div class="stat-card"><div class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Equity</div><div class="text-xl sm:text-2xl font-bold mono" id="ovEquity">$0</div></div>
+          <div class="stat-card"><div class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Daily P/L</div><div class="text-xl sm:text-2xl font-bold mono" id="ovDaily">$0</div></div>
+          <div class="stat-card"><div class="text-zinc-500 text-xs uppercase tracking-wider mb-1">Rules Active</div><div class="text-xl sm:text-2xl font-bold mono text-emerald-400" id="ovRules">0/14</div></div>
+        </div>
+
+        <div class="stat-card mb-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs uppercase tracking-wider text-zinc-500">Today's Equity</span>
+            <span class="tag tag-green" id="ovEqTag">LIVE</span>
+          </div>
+          <canvas id="chartOverview" style="width:100%;height:180px"></canvas>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-4 sm:gap-6">
+          <div class="stat-card">
+            <h3 class="font-semibold mb-4 flex items-center justify-between">Open Positions <span class="tag tag-blue" id="ovPosCount">0</span></h3>
+            <div id="ovPositions" class="space-y-2 text-sm"><p class="text-zinc-600 text-sm py-6 text-center">No open positions</p></div>
+          </div>
+          <div class="stat-card">
+            <h3 class="font-semibold mb-4">Recent Enforcement</h3>
+            <div id="ovAlerts" class="space-y-2 text-sm"><p class="text-zinc-600 text-sm py-6 text-center">No alerts yet — the guard is watching.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TAB: ACCOUNTS ═══ -->
+      <div class="app-tab hide" id="tab-accounts">
+        <div class="flex items-center justify-between mb-1 flex-wrap gap-3">
+          <h1 class="text-2xl font-bold">Accounts</h1>
+          <button class="btn-primary" onclick="openModal('modal-account')">+ Add MT5 Account</button>
+        </div>
+        <p class="text-zinc-500 text-sm mb-6">Connect and manage your MetaTrader 5 accounts. Each has its own independent rules.</p>
+        <div class="grid md:grid-cols-2 gap-4" id="accountsGrid"></div>
+      </div>
+
+      <!-- ═══ TAB: RULES ═══ -->
+      <div class="app-tab hide" id="tab-rules">
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-1">
+          <h1 class="text-2xl font-bold">Protection Rules</h1>
+          <div class="flex gap-2">
+            <button class="btn-ghost !py-2 text-xs" onclick="enableRecommended()">Enable Recommended</button>
+            <button class="btn-primary !py-2 text-xs" onclick="saveRules(true)">Save Rules</button>
+          </div>
+        </div>
+        <p class="text-zinc-500 text-sm mb-4">Configure once with a clear head — enforced when yours isn't. <span class="text-emerald-400">Saving locks rules until tomorrow's session.</span></p>
+        <div id="rulesLockedBar" class="hide mb-4 bg-yellow-500/10 border border-yellow-500/30 rounded-xl px-4 py-3 text-sm text-yellow-300 flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Rules are locked for today's session. They unlock at the next session reset.
+        </div>
+        <div id="rulesCfgList" class="space-y-3"></div>
+      </div>
+
+      <!-- ═══ TAB: MONITOR ═══ -->
+      <div class="app-tab hide" id="tab-monitor">
+        <h1 class="text-2xl font-bold mb-1">Live Monitor</h1>
+        <p class="text-zinc-500 text-sm mb-6">Place trades through TradeGuard. Every order is intercepted by your rules.</p>
+
+        <div class="grid lg:grid-cols-3 gap-4 sm:gap-6">
+          <!-- Order ticket -->
+          <div class="stat-card relative" id="orderTicket">
+            <h3 class="font-semibold mb-4 flex items-center gap-2">Order Ticket <span class="tag tag-green">INTERCEPTED</span></h3>
+            <div class="space-y-3">
+              <div>
+                <label class="text-xs text-zinc-500 uppercase tracking-wider">Symbol</label>
+                <select id="ordSymbol" class="tg-input mt-1"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-xs text-zinc-500 uppercase tracking-wider">Volume (lots)</label>
+                  <input id="ordLots" type="number" step="0.01" value="0.10" min="0.01" class="tg-input mt-1 mono">
+                </div>
+                <div>
+                  <label class="text-xs text-zinc-500 uppercase tracking-wider">Price</label>
+                  <input id="ordPrice" class="tg-input mt-1 mono" disabled>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <button class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl py-3 transition" onclick="placeOrder('buy')">BUY</button>
+                <button class="bg-red-500 hover:bg-red-600 text-white font-bold rounded-xl py-3 transition" onclick="placeOrder('sell')">SELL</button>
+              </div>
+              <p class="text-[11px] text-zinc-600 text-center">Orders pass through all 14 rules before execution.</p>
+            </div>
+          </div>
+
+          <!-- Positions -->
+          <div class="lg:col-span-2 space-y-4 sm:space-y-6">
+            <div class="stat-card">
+              <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+                <h3 class="font-semibold">Open Positions</h3>
+                <div class="flex gap-2">
+                  <span class="tag tag-blue" id="monPosCount">0 OPEN</span>
+                  <span class="tag tag-red" id="monFloat">FLOAT $0.00</span>
+                </div>
+              </div>
+              <div class="overflow-x-auto -mx-5 px-5">
+                <table class="w-full text-sm min-w-[560px]">
+                  <thead><tr class="text-zinc-500 text-xs uppercase tracking-wider border-b border-[#1f1f23]"><th class="text-left py-2">Ticket</th><th class="text-left py-2">Symbol</th><th class="text-left py-2">Side</th><th class="text-right py-2">Lots</th><th class="text-right py-2">Open</th><th class="text-right py-2">Current</th><th class="text-right py-2">P/L</th><th class="text-right py-2">Age</th><th class="py-2"></th></tr></thead>
+                  <tbody id="positionsTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold">Rule Status Board</h3>
+                <span class="tag tag-green" id="monGuardTag">PROTECTED</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3" id="ruleStatusBoard"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TAB: ALERTS ═══ -->
+      <div class="app-tab hide" id="tab-alerts">
+        <div class="flex items-center justify-between mb-1 flex-wrap gap-3">
+          <h1 class="text-2xl font-bold">Alerts Log</h1>
+          <button class="btn-ghost !py-2 text-xs" onclick="clearAlerts()">Clear Log</button>
+        </div>
+        <p class="text-zinc-500 text-sm mb-6">Every enforcement action TradeGuard has taken on your account.</p>
+        <div class="stat-card"><div id="alertsList" class="divide-y divide-[#1f1f23]"></div></div>
+      </div>
+
+      <!-- ═══ TAB: SETTINGS ═══ -->
+      <div class="app-tab hide" id="tab-settings">
+        <h1 class="text-2xl font-bold mb-1">Settings</h1>
+        <p class="text-zinc-500 text-sm mb-6">Profile and application preferences.</p>
+        <div class="grid md:grid-cols-2 gap-4 sm:gap-6 max-w-3xl">
+          <div class="stat-card">
+            <h3 class="font-semibold mb-4">Profile</h3>
+            <div class="space-y-3">
+              <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Display Name</label><input id="setName" class="tg-input mt-1"></div>
+              <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Email</label><input id="setEmail" class="tg-input mt-1" disabled></div>
+              <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Plan</label><div class="tg-input mt-1 !bg-emerald-500/10 !border-emerald-500/30 text-emerald-400 font-semibold">FREE — All 14 rules included</div></div>
+              <button class="btn-primary !py-2 text-sm" onclick="saveSettings()">Save Profile</button>
+            </div>
+          </div>
+          <div class="stat-card">
+            <h3 class="font-semibold mb-4 text-red-400">Danger Zone</h3>
+            <p class="text-zinc-500 text-sm mb-4">Reset all day state (daily P/L, cooldowns, loss streaks) or wipe everything and start over.</p>
+            <div class="space-y-2">
+              <button class="btn-ghost w-full !py-2 text-sm" onclick="newSessionDay()">Simulate New Trading Day</button>
+              <button class="btn-danger w-full" onclick="wipeAll()">Wipe All Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══════════════════════ MODALS ══════════════════════ -->
+<!-- Auth -->
+<div id="modal-auth" class="hide fixed inset-0 z-[90] modal-bg flex items-center justify-center p-4">
+  <div class="modal-card bg-[#131316] border border-[#1f1f23] rounded-2xl w-full max-w-md p-8">
+    <div class="flex items-center gap-2 mb-6">
+      <div class="w-9 h-9 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <span class="text-lg font-bold">TradeGuard</span>
+    </div>
+    <h2 class="text-2xl font-bold mb-1" id="authTitle">Welcome back</h2>
+    <p class="text-zinc-500 text-sm mb-6" id="authSub">Login to your protected dashboard.</p>
+    <div class="space-y-3">
+      <div id="authNameWrap" class="hide"><label class="text-xs text-zinc-500 uppercase tracking-wider">Display Name</label><input id="authName" class="tg-input mt-1" placeholder="e.g. Ali Trader"></div>
+      <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Email</label><input id="authEmail" type="email" class="tg-input mt-1" placeholder="you@email.com"></div>
+      <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Password</label><input id="authPass" type="password" class="tg-input mt-1" placeholder="••••••••"></div>
+      <p class="text-red-400 text-xs hidden" id="authError"></p>
+      <button class="btn-primary w-full !py-3" id="authSubmitBtn" onclick="submitAuth()">Login</button>
+      <p class="text-zinc-500 text-xs text-center" id="authSwitch"></p>
+    </div>
+    <button class="absolute top-4 right-5 text-zinc-500 hover:text-white" onclick="closeModal('modal-auth')">✕</button>
+  </div>
+</div>
+
+<!-- Add Account -->
+<div id="modal-account" class="hide fixed inset-0 z-[90] modal-bg flex items-center justify-center p-4">
+  <div class="modal-card bg-[#131316] border border-[#1f1f23] rounded-2xl w-full max-w-md p-8 relative">
+    <h2 class="text-2xl font-bold mb-1">Connect MT5 Account</h2>
+    <p class="text-zinc-500 text-sm mb-6">Credentials never leave this connection. We never store your password.</p>
+    <div class="space-y-3">
+      <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Account Label</label><input id="accLabel" class="tg-input mt-1" placeholder="e.g. FTMO $100K Challenge"></div>
+      <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Broker / Firm</label>
+        <select id="accBroker" class="tg-input mt-1">
+          <option>FTMO</option><option>Funding Pips</option><option>The5ers</option><option>The Funded Trader</option><option>MyForexFunds</option><option>IC Markets</option><option>Exness</option><option>Other Broker</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Server</label><input id="accServer" class="tg-input mt-1 mono" placeholder="FTMO-Server"></div>
+        <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Login #</label><input id="accLogin" class="tg-input mt-1 mono" placeholder="51234567"></div>
+      </div>
+      <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Password</label><input id="accPass" type="password" class="tg-input mt-1" placeholder="••••••••"></div>
+      <div><label class="text-xs text-zinc-500 uppercase tracking-wider">Starting Balance ($)</label><input id="accBalance" type="number" class="tg-input mt-1 mono" value="100000"></div>
+      <div class="flex gap-3 pt-2">
+        <button class="btn-ghost flex-1" onclick="closeModal('modal-account')">Cancel</button>
+        <button class="btn-primary flex-1" onclick="addAccount()">Connect Account</button>
+      </div>
+    </div>
+    <button class="absolute top-4 right-5 text-zinc-500 hover:text-white" onclick="closeModal('modal-account')">✕</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   TRADEGUARD — FULL SYSTEM (landing + auth + dashboard + engine)
+   ══════════════════════════════════════════════════════════ */
+
+/* ---------- Static data ---------- */
+const RULES_META = [
+  {id:'trailingDD',  cat:'drawdown', name:'Trailing Drawdown Monitor', desc:'Floor rises as account grows. Auto-closes all when overall drawdown hits limit.', icon:'📉', params:[{k:'limitPct', label:'Max Total Drawdown %', def:10}]},
+  {id:'maxLossTrade',cat:'drawdown', name:'Max Loss Per Trade', desc:'Closes any single position whose loss exceeds your limit.', icon:'🎯', params:[{k:'limitUsd', label:'Max Loss Per Trade $', def:500}]},
+  {id:'maxFloat',    cat:'drawdown', name:'Max Floating Loss', desc:'If total open loss exceeds limit, everything is closed.', icon:'🌊', params:[{k:'limitUsd', label:'Max Floating Loss $', def:1500}]},
+  {id:'dailyLoss',   cat:'drawdown', name:'Daily Loss Limit', desc:'Stops the day when daily loss limit is breached (forced close + block).', icon:'🛑', params:[{k:'limitUsd', label:'Max Daily Loss $', def:1000}]},
+  {id:'weeklyCap',   cat:'drawdown', name:'Weekly Loss Cap', desc:'Pauses trading for the week when weekly losses hit the cap.', icon:'📅', params:[{k:'limitUsd', label:'Max Weekly Loss $', def:3000}]},
+  {id:'maxMargin',   cat:'position', name:'Max Margin Usage', desc:'Blocks new trades that would exceed margin limit.', icon:'💠', params:[{k:'limitPct', label:'Max Margin %', def:30}]},
+  {id:'maxPositions',cat:'position', name:'Max Positions Open', desc:'Limits simultaneously open positions.', icon:'🔢', params:[{k:'max', label:'Max Positions', def:4}]},
+  {id:'maxLot',      cat:'position', name:'Max Lot Per Trade', desc:'Blocks tickets with volume above your cap.', icon:'⚖️', params:[{k:'max', label:'Max Lots', def:2.0, step:0.1}]},
+  {id:'consistency', cat:'behavior', name:'Consistency Rule', desc:'Caps how much one day can contribute toward profit target.', icon:'📊', params:[{k:'limitPct', label:'Max Daily Profit % of Target', def:30}]},
+  {id:'lossStreak',  cat:'behavior', name:'Loss Streak Block', desc:'Pauses trading after N consecutive losing closes.', icon:'🧱', params:[{k:'count', label:'Streak Length', def:3}]},
+  {id:'emotional',   cat:'behavior', name:'Emotional Trading Block', desc:'Mandatory cooldown after every losing close.', icon:'🧠', params:[{k:'minutes', label:'Cooldown (minutes)', def:30}]},
+  {id:'newsBlackout',cat:'time', name:'News Blackout', desc:'Blocks trades on affected pairs around high-impact news.', icon:'📰', params:[{k:'minutes', label:'Minutes Before/After', def:15}]},
+  {id:'tradingHours',cat:'time', name:'Trading Hours', desc:'New orders only allowed inside your defined window.', icon:'🕐', params:[{k:'start', label:'Session Start (HH:MM)', def:'00:00'},{k:'end', label:'Session End (HH:MM)', def:'23:59'}]},
+  {id:'maxDuration', cat:'time', name:'Max Trade Duration', desc:'Force-closes positions held longer than allowed.', icon:'⏱️', params:[{k:'minutes', label:'Max Hold (minutes)', def:240}]}
+];
+const CAT_COLORS = {drawdown:'red', position:'yellow', behavior:'purple', time:'blue'};
+const CAT_LABELS = {drawdown:'Drawdown & Loss', position:'Position & Size', behavior:'Behavior', time:'Time & Events'};
+const SYMBOLS = {
+  'XAUUSD':{price:2341.60, vol:0.9, pip:10},
+  'EURUSD':{price:1.0845, vol:0.0004, pip:10000},
+  'GBPUSD':{price:1.2732, vol:0.0005, pip:10000},
+  'US30':{price:39150, vol:12, pip:100},
+  'BTCUSD':{price:97400, vol:220, pip:1}
+};
+const WHO_FOR = [
+  ['You\'re a funded trader','You passed FTMO, The5ers, or any prop firm challenge — and you can\'t afford to blow it now.'],
+  ['You revenge trade','After a loss, you take another trade to "make it back" — bigger lot, no setup, pure emotion.'],
+  ['You overtrade','Your plan says 3 trades a day but you take 12. You know the rules — you just can\'t follow them.'],
+  ['You\'ve blown accounts before','Not once. Multiple times. Same pattern. You know exactly what you did wrong.'],
+  ['You trade prop firm challenges','Consistency rules, drawdown protection, and no-weekend-holding — enforced automatically.'],
+  ['You manage multiple accounts','Running 3, 5, or 10 funded accounts? Each protected independently with per-account rules.']
+];
+const TESTIMONIALS_1 = [
+  ['I was 2% from losing my $200K FTMO account. TradeGuard closed everything before I hit the trailing drawdown limit. It literally saved my trading career.','AH','Ahmed H.','Prop Trader • Dubai','emerald'],
+  ['I kept failing FTMO challenges because I\'d give back profits on day 8 or 9. With the daily profit lock I passed on my next attempt. First try.','JW','James W.','Prop Trader • UK','blue'],
+  ['The emotional trading block is what I needed. After a big loss I used to revenge trade instantly. Now a forced cooldown. My red days dropped 70%.','LM','Lina M.','Swing Trader • Germany','pink'],
+  ['Managing 5 funded accounts was a nightmare. Now each has its own rule set and I monitor everything from one dashboard. Game changer.','SR','Sofia R.','Funded Trader • Spain','yellow']
+];
+const TESTIMONIALS_2 = [
+  ['NFP Friday used to be my worst day. News blackout closes everything 15 minutes before. Problem solved.','YN','Yuki N.','News Trader • Japan','red'],
+  ['I\'m a profitable scalper but blew up every few weeks increasing lots after losses. The max-lot block fixed my only weakness.','RP','Raj P.','Scalper • India','orange'],
+  ['Friday afternoons were dangerous — I\'d hold into the weekend hoping they\'d recover. Max duration rule fixed that instantly.','MT','Marcus T.','Day Trader • South Africa','purple'],
+  ['I was profitable on demo but kept blowing live. TradeGuard made my live identical to demo. Consistency is everything.','FK','Farhan K.','Gold Trader • Pakistan','green']
+];
+const FAQS = [
+  ['Can I override the rules when I need to?','No — and that\'s the entire point. When emotions spike, you\'ll want to override. That\'s exactly when TradeGuard holds firm. The rules you set with a clear mind protect you when your mind isn\'t clear.'],
+  ['Will this make me profitable?','TradeGuard doesn\'t generate trades or signals. It protects the edge you already have. If you\'re profitable but give back gains through emotional trading or overtrading — it stops that cycle.'],
+  ['Which platforms are supported?','MetaTrader 5 (MT5), which covers the vast majority of prop firms — FTMO, Funding Pips, The Funded Trader, The5ers, and many others.'],
+  ['Does it work with prop firm accounts?','Yes — built specifically for prop firm traders. Drawdown limits, consistency rules, and other firm requirements enforced automatically.'],
+  ['What happens when I breach a rule?','Depending on the rule: positions auto-close at market, new trades are blocked, or trading is paused. All enforcement is automatic and immediate.'],
+  ['Do I need my computer running all day?','No. Once rules are set, protection runs around the clock — even while you sleep, with your PC off. 99.99% uptime.'],
+  ['Is my MT5 login secure?','We never save your MT5 password. Your login stays within its connection — never stored, shared, or visible to anyone. When you remove the account, the login goes with it.'],
+  ['Is TradeGuard really free right now?','Yes — this build is completely free with all 14 rules included. No card required.']
+];
+const DEMO_TRADES = [
+  {t:'09:32 AM', txt:'Buy 0.50 @ 2,341.60 → TP @ 2,351.20. +2.4R', pnl:480, lot:'0.50', emo:'Calm', col:'text-emerald-400'},
+  {t:'11:15 AM', txt:'Buy 0.50 @ 2,352.80 → SL @ 2,348.80. −1.0R', pnl:-200, lot:'0.50', emo:'Cautious', col:'text-red-400'},
+  {t:'11:22 AM', txt:'Revenge sell 1.00 @ 2,349.40. No setup. Closed @ 2,352.60', pnl:-320, lot:'1.00', emo:'Frustrated', col:'text-red-400'},
+  {t:'12:48 PM', txt:'Sell 2.00 @ 2,351.60 → stopped @ 2,354.40. Margin warning.', pnl:-560, lot:'2.00', emo:'Tilted', col:'text-red-400'},
+  {t:'03:00 PM', txt:'Buy 3.00 @ 2,356.40. Daily limit breached. Forced close.', pnl:-660, lot:'3.00', emo:'Blown', col:'text-red-400'}
+];
+
+/* ---------- State ---------- */
+const LS_KEY='tradeguard_state_v1';
+let S = loadState();
+
+function defaultRules(){
+  const r={};
+  RULES_META.forEach(m=>{
+    r[m.id]={enabled:false, params:{}};
+    m.params.forEach(p=> r[m.id].params[p.k]=p.def);
+  });
+  return r;
+}
+function freshAccount(o){
+  return { id:'acc_'+Date.now()+Math.random().toString(36).slice(2,6),
+    label:o.label, broker:o.broker, server:o.server, login:o.login, balance:+o.balance,
+    startBalance:+o.balance, realizedToday:0, realizedWeek:0, consecutiveLosses:0,
+    rules:defaultRules(), positions:[], alerts:[], closedToday:[], equityTrail:[+o.balance],
+    lockedUntil:null, cooldownUntil:0, blockedToday:false, peak:+o.balance, newsSeed:Date.now()
+  };
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(raw){ const s=JSON.parse(raw); s.db=s.db||{users:{}}; return s; }
+  }catch(e){}
+  return { db:{users:{}}, sessionEmail:null };
+}
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(S)); }
+function currentUser(){ return S.sessionEmail ? S.db.users[S.sessionEmail] : null; }
+function currentAccount(){
+  const u=currentUser(); if(!u) return null;
+  return u.accounts.find(a=>a.id===u.currentAccId) || u.accounts[0] || null;
+}
+
+/* ---------- Utils ---------- */
+const $=id=>document.getElementById(id);
+const fmt$=n=> (n<0?'−$':'$') + Math.abs(n).toLocaleString(undefined,{maximumFractionDigits:2,minimumFractionDigits:2});
+const fmtNum=(n,d=2)=> n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+function toast(msg,type='green'){
+  const c={green:['border-emerald-500/40','text-emerald-400'],red:['border-red-500/40','text-red-400'],yellow:['border-yellow-500/40','text-yellow-400'],blue:['border-blue-500/40','text-blue-400']}[type];
+  const el=document.createElement('div');
+  el.className=`toast bg-[#131316] border ${c[0]} rounded-xl px-4 py-3 text-sm ${c[1]} glow-green`;
+  el.textContent=msg;
+  $('toasts').appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),320)},3800);
+}
+function openModal(id){$(id).classList.remove('hide')}
+function closeModal(id){$(id).classList.add('hide')}
+function timeStr(ts=Date.now()){const d=new Date(ts);return d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+function nowMins(){const d=new Date();return d.getHours()*60+d.getMinutes();}
+
+/* ══════════ LANDING: build dynamic sections ══════════ */
+function buildLanding(){
+  // rules tabs
+  const tabs=[['all','All Rules'],['drawdown','Drawdown & Loss'],['position','Position & Size'],['behavior','Behavior'],['time','Time & Events']];
+  $('landingRuleTabs').innerHTML=tabs.map(([k,l],i)=>`<button class="lrule-tab px-4 py-2 rounded-lg text-sm font-semibold transition ${i===0?'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30':'bg-[#131316] text-zinc-400 border border-[#1f1f23] hover:border-[#2a2a30]'}" data-cat="${k}">${l}</button>`).join('');
+  $('landingRulesGrid').innerHTML=RULES_META.map(r=>`
+    <div class="rule-card bg-[#131316] rounded-xl p-5 border border-[#1f1f23]" data-cat="${r.cat}">
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-3 text-lg ${r.cat==='drawdown'?'bg-red-500/15':r.cat==='position'?'bg-yellow-500/15':r.cat==='behavior'?'bg-purple-500/15':'bg-blue-500/15'}">${r.icon}</div>
+      <h3 class="font-semibold mb-1.5 text-sm">${r.name}</h3>
+      <p class="text-zinc-500 text-xs leading-relaxed">${r.desc}</p>
+    </div>`).join('');
+  document.querySelectorAll('.lrule-tab').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.lrule-tab').forEach(b=>{b.className='lrule-tab px-4 py-2 rounded-lg text-sm font-semibold transition bg-[#131316] text-zinc-400 border border-[#1f1f23]'});
+    btn.className='lrule-tab px-4 py-2 rounded-lg text-sm font-semibold transition bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+    const cat=btn.dataset.cat;
+    document.querySelectorAll('#landingRulesGrid .rule-card').forEach(c=>c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none');
+  }));
+  // who for
+  $('whoForGrid').innerHTML=WHO_FOR.map(w=>`<div class="bg-[#131316] rounded-xl p-6 border border-[#1f1f23] hover:border-emerald-500/40 transition"><h3 class="font-semibold text-lg mb-2">${w[0]}</h3><p class="text-zinc-500 text-sm">${w[1]}</p></div>`).join('');
+  // testimonials
+  const tCard=t=>`<div class="bg-[#131316] border border-[#1f1f23] rounded-2xl p-6 min-w-[340px] max-w-[340px] shrink-0">
+      <p class="text-sm leading-relaxed mb-5 text-zinc-300">“${t[0]}”</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-${t[4]}-500/15 text-${t[4]}-400">${t[1]}</div>
+        <div><div class="text-sm font-semibold">${t[2]}</div><div class="text-zinc-500 text-xs">${t[3]}</div></div>
+      </div></div>`;
+  const row1=TESTIMONIALS_1.map(tCard).join(''), row2=TESTIMONIALS_2.map(tCard).join('');
+  $('testRow1').innerHTML=`<div class="flex gap-4 px-2">${row1}</div><div class="flex gap-4 px-2">${row1}</div>`;
+  $('testRow2').innerHTML=`<div class="flex gap-4 px-2">${row2}</div><div class="flex gap-4 px-2">${row2}</div>`;
+  // faq
+  $('faqList').innerHTML=FAQS.map(f=>`
+    <div class="faq-item bg-[#131316] border border-[#1f1f23] rounded-xl overflow-hidden">
+      <button class="faq-q w-full px-6 py-4 flex items-center justify-between text-left gap-4 cursor-pointer">
+        <span class="font-semibold text-sm sm:text-base">${f[0]}</span>
+        <span class="faq-i text-emerald-400 text-2xl font-light shrink-0">+</span>
+      </button>
+      <div class="faq-a px-6"><p class="text-zinc-400 text-sm pb-5 leading-relaxed">${f[1]}</p></div>
+    </div>`).join('');
+  document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{
+    const it=q.parentElement, was=it.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('active'));
+    if(!was) it.classList.add('active');
+  }));
+}
+
+/* ---------- Landing demo animation ---------- */
+let demoIdx=0, demoTimer=null, demoEquity=[0];
+function runDemo(){
+  const log=$('demoTradingLog'); if(!log) return;
+  if(demoIdx>=DEMO_TRADES.length){
+    demoTimer=setTimeout(()=>{ demoIdx=0; demoEquity=[0]; log.innerHTML=''; $('demoSessionStatus').className='tag tag-green'; $('demoSessionStatus').textContent='SESSION ACTIVE'; runDemo(); },5000);
+    return;
+  }
+  const tr=DEMO_TRADES[demoIdx];
+  demoEquity.push(demoEquity[demoEquity.length-1]+tr.pnl);
+  const el=document.createElement('div');
+  el.className='trade-log-item flex items-start gap-3 py-2.5 border-b border-[#1f1f23]';
+  el.innerHTML=`<span class="text-zinc-500 text-xs mono whitespace-nowrap pt-0.5 w-16">${tr.t}</span><p class="flex-1 text-sm text-zinc-300">${tr.txt}</p><span class="mono text-sm font-semibold ${tr.col}">${tr.pnl>0?'+':''}${fmt$(tr.pnl)}</span>`;
+  log.appendChild(el);
+  const eq=demoEquity[demoEquity.length-1];
+  const eqEl=$('demoEquity');
+  eqEl.textContent=(eq>=0?'+':'')+fmt$(eq);
+  eqEl.className='text-2xl font-bold mono '+(eq>=0?'text-emerald-400':'text-red-400');
+  $('demoTrades').textContent=demoIdx+1;
+  const wins=DEMO_TRADES.slice(0,demoIdx+1).filter(x=>x.pnl>0).length;
+  $('demoWinRate').textContent=Math.round(wins/(demoIdx+1)*100)+'%';
+  $('demoMaxLot').textContent=tr.lot;
+  const emoEl=$('demoEmotion'); emoEl.textContent=tr.emo;
+  emoEl.className='mono font-semibold '+(tr.emo==='Calm'?'text-emerald-400':tr.emo==='Cautious'?'text-yellow-400':tr.emo==='Blown'?'text-red-500':'text-red-400');
+  if(demoIdx===DEMO_TRADES.length-1){
+    $('demoSessionStatus').className='tag tag-red'; $('demoSessionStatus').textContent='ACCOUNT BLOWN';
+  }
+  drawCurve($('demoEquityCanvas'), demoEquity);
+  demoIdx++;
+  demoTimer=setTimeout(runDemo, 1800);
+}
+
+/* ---------- Canvas curve helper ---------- */
+function drawCurve(canvas, data, lineColor='#10b981'){
+  const ctx=canvas.getContext('2d');
+  const w=canvas.offsetWidth, h=canvas.offsetHeight;
+  if(!w||!h) return;
+  canvas.width=w*2; canvas.height=h*2; ctx.setTransform(2,0,0,2,0,0);
+  ctx.clearRect(0,0,w,h);
+  // grid
+  ctx.strokeStyle='#1f1f23'; ctx.lineWidth=1;
+  for(let i=1;i<4;i++){const y=(h/4)*i;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  const min=Math.min(...data)*1.1, max=Math.max(...data,1)*1.1, range=(max-min)||1;
+  const X=i=>8+(w-16)*(i/Math.max(data.length-1,1));
+  const Y=v=>h-8-((v-min)/range)*(h-16);
+  // zero line
+  if(min<0&&max>0){ctx.strokeStyle='#3f3f46';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.stroke();ctx.setLineDash([]);}
+  // fill
+  const grad=ctx.createLinearGradient(0,0,0,h);
+  grad.addColorStop(0,'rgba(16,185,129,0.18)');grad.addColorStop(1,'rgba(16,185,129,0)');
+  ctx.beginPath();ctx.moveTo(X(0),Y(data[0]));
+  data.forEach((v,i)=>ctx.lineTo(X(i),Y(v)));
+  ctx.lineTo(X(data.length-1),h);ctx.lineTo(X(0),h);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+  // line
+  ctx.beginPath();data.forEach((v,i)=>i===0?ctx.moveTo(X(i),Y(v)):ctx.lineTo(X(i),Y(v)));
+  ctx.strokeStyle=lineColor;ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+  // last point
+  const lx=X(data.length-1),ly=Y(data[data.length-1]);
+  ctx.beginPath();ctx.arc(lx,ly,4,0,7);ctx.fillStyle=data[data.length-1]>=data[0]?'#10b981':'#ef4444';ctx.fill();
+}
+
+/* ══════════ AUTH ══════════ */
+let authMode='login';
+function openAuth(mode){
+  authMode=mode;
+  $('authTitle').textContent=mode==='login'?'Welcome back':'Create your account';
+  $('authSub').textContent=mode==='login'?'Login to your protected dashboard.':'Free forever. All 14 protection rules included.';
+  $('authSubmitBtn').textContent=mode==='login'?'Login':'Create Free Account';
+  $('authNameWrap').classList.toggle('hide',mode==='login');
+  $('authSwitch').innerHTML=mode==='login'
+    ?'No account? <button class="text-emerald-400 font-semibold cursor-pointer" onclick="openAuth(\'register\')">Sign up free</button>'
+    :'Already registered? <button class="text-emerald-400 font-semibold cursor-pointer" onclick="openAuth(\'login\')">Login</button>';
+  $('authError').classList.add('hidden');
+  openModal('modal-auth');
+}
+function submitAuth(){
+  const email=$('authEmail').value.trim().toLowerCase(), pass=$('authPass').value;
+  const err=m=>{$('authError').textContent=m;$('authError').classList.remove('hidden')};
+  if(!email||!pass){err('Email aur password dono required hain.');return}
+  if(authMode==='register'){
+    const name=$('authName').value.trim()||'Trader';
+    if(S.db.users[email]){err('Account already exists — please login.');return}
+    S.db.users[email]={name,email,pass,accounts:[],currentAccId:null};
+    S.sessionEmail=email; save(); closeModal('modal-auth'); enterApp();
+    toast('Welcome to TradeGuard! Pehla MT5 account connect karein.');
+  }else{
+    const u=S.db.users[email];
+    if(!u||u.pass!==pass){err('Invalid credentials.');return}
+    S.sessionEmail=email; save(); closeModal('modal-auth'); enterApp();
+    toast('Welcome back, '+u.name+'!');
+  }
+}
+function logout(){ S.sessionEmail=null; save(); location.reload(); }
+
+/* ══════════ APP SHELL ══════════ */
+function enterApp(){
+  $('view-landing').classList.add('hide');
+  $('view-app').classList.remove('hide');
+  const u=currentUser();
+  $('sideName').textContent=u.name;
+  $('sideAvatar').textContent=u.name.charAt(0).toUpperCase();
+  $('setName').value=u.name; $('setEmail').value=u.email;
+  refreshAccountSelector(); renderAll();
+  if(u.accounts.length===0) setTimeout(()=>{ openModal('modal-account'); toast('Apna pehla MT5 account connect karo — FREE!','blue'); },600);
+}
+function refreshAccountSelector(){
+  const u=currentUser(), sel=$('accountSelector');
+  if(u.accounts.length===0){ sel.innerHTML='<option value="">No accounts — add one</option>'; $('guardStatus').textContent='GUARD OFF'; $('guardStatus').className='tag tag-gray hidden sm:inline-block'; return }
+  sel.innerHTML=u.accounts.map(a=>`<option value="${a.id}" ${a.id===(u.currentAccId||'')?'selected':''}>${a.label} — ${a.broker}</option>`).join('');
+  const acc=currentAccount();
+  sel.value=acc.id;
+  updateGuardTag();
+}
+function updateGuardTag(){
+  const acc=currentAccount(); if(!acc) return;
+  const n=RULES_META.filter(r=>acc.rules[r.id].enabled).length;
+  const blocked=acc.blockedToday;
+  $('guardStatus').textContent=blocked?'BLOCKED': n>0?'PROTECTED '+n+'/14':'GUARD OFF';
+  $('guardStatus').className='tag hidden sm:inline-block '+(blocked?'tag-red':n>0?'tag-green':'tag-gray');
+  $('navRuleCount').textContent=n+'/14';
+  $('monGuardTag').textContent=blocked?'BLOCKED':n>0?'PROTECTED':'GUARD OFF';
+  $('monGuardTag').className='tag '+(blocked?'tag-red':n>0?'tag-green':'tag-gray');
+}
+function selectAccount(id){
+  const u=currentUser(); u.currentAccId=id; save();
+  renderAll(); toast('Switched account','blue');
+}
+
+/* Tabs */
+document.querySelectorAll('.side-link[data-tab]').forEach(l=>l.addEventListener('click',()=>switchTab(l.dataset.tab)));
+document.querySelectorAll('.mob-tab').forEach(l=>l.addEventListener('click',()=>switchTab(l.dataset.tab)));
+function switchTab(t){
+  document.querySelectorAll('.side-link[data-tab]').forEach(l=>l.classList.toggle('active',l.dataset.tab===t));
+  document.querySelectorAll('.mob-tab').forEach(l=>l.classList.toggle('!border-emerald-500/40',l.dataset.tab===t));
+  document.querySelectorAll('.app-tab').forEach(x=>x.classList.add('hide'));
+  $('tab-'+t).classList.remove('hide');
+  if(t==='overview') setTimeout(renderOverview,50);
+  if(t==='monitor') setTimeout(renderMonitor,50);
+}
+
+/* ══════════ ACCOUNTS ══════════ */
+function addAccount(){
+  const label=$('accLabel').value.trim(); if(!label){toast('Account label required','red');return}
+  const acc=freshAccount({label,broker:$('accBroker').value,server:$('accServer').value||'—',login:$('accLogin').value||'—',balance:$('accBalance').value||100000});
+  const u=currentUser(); u.accounts.push(acc); u.currentAccId=acc.id; save();
+  closeModal('modal-account'); refreshAccountSelector(); renderAll();
+  toast('Account connected — protection engine linked.','green');
+  pushAlert(acc,'green','Account Connected',`${acc.broker} ${acc.server} • Login ${acc.login} • Starting balance ${fmt$(acc.startBalance)}`);
+}
+function removeAccount(id){
+  const u=currentUser(), a=u.accounts.find(x=>x.id===id);
+  if(a.positions.length>0){toast('Close open positions first.','red');return}
+  u.accounts=u.accounts.filter(x=>x.id!==id);
+  if(u.currentAccId===id) u.currentAccId=u.accounts[0]?.id||null;
+  save(); refreshAccountSelector(); renderAll(); toast('Account removed','yellow');
+}
+function renderAccounts(){
+  const u=currentUser();
+  if(u.accounts.length===0){
+    $('accountsGrid').innerHTML=`<div class="md:col-span-2 stat-card text-center py-14">
+      <div class="text-4xl mb-3">🛡️</div>
+      <h3 class="font-semibold mb-2">No accounts yet</h3>
+      <p class="text-zinc-500 text-sm mb-5">Connect your first MT5 account to activate protection.</p>
+      <button class="btn-primary" onclick="openModal('modal-account')">Connect Account</button></div>`;
+    return;
+  }
+  $('accountsGrid').innerHTML=u.accounts.map(a=>{
+    const eq=accountEquity(a), pnl=eq-a.startBalance;
+    const nr=RULES_META.filter(r=>a.rules[r.id].enabled).length;
+    return `<div class="stat-card">
+      <div class="flex items-start justify-between mb-3">
+        <div>
+          <h3 class="font-semibold">${a.label}</h3>
+          <p class="text-zinc-500 text-xs mono mt-0.5">${a.broker} • ${a.server} • ${a.login}</p>
+        </div>
+        <span class="tag ${nr>0?'tag-green':'tag-gray'}">${nr>0?'PROTECTED':'UNPROTECTED'}</span>
+      </div>
+      <div class="grid grid-cols-3 gap-3 mb-4">
+        <div><div class="text-[10px] text-zinc-500 uppercase">Balance</div><div class="mono font-semibold text-sm">${fmt$(a.balance)}</div></div>
+        <div><div class="text-[10px] text-zinc-500 uppercase">Equity</div><div class="mono font-semibold text-sm ${eq>=a.startBalance?'text-emerald-400':'text-red-400'}">${fmt$(eq)}</div></div>
+        <div><div class="text-[10px] text-zinc-500 uppercase">Net P/L</div><div class="mono font-semibold text-sm ${pnl>=0?'text-emerald-400':'text-red-400'}">${pnl>=0?'+':''}${fmt$(pnl)}</div></div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="tag tag-blue">${nr}/14 RULES</span>
+        <div class="flex-1"></div>
+        <button class="btn-ghost !py-1.5 !px-3 text-xs" onclick="selectAccount('${a.id}');switchTab('rules')">Configure Rules</button>
+        <button class="btn-danger !py-1.5 !px-3 text-xs" onclick="removeAccount('${a.id}')">Remove</button>
+      </div>
+    </div>`}).join('');
+}
+
+/* ══════════ RULES CONFIG ══════════ */
+function rulesLocked(acc){ return acc.lockedUntil && Date.now()<acc.lockedUntil }
+function renderRulesCfg(){
+  const acc=currentAccount();
+  if(!acc){ $('rulesCfgList').innerHTML='<p class="text-zinc-500 text-center py-10">First add an MT5 account from the Accounts tab.</p>'; return }
+  const locked=rulesLocked(acc);
+  $('rulesLockedBar').classList.toggle('hide',!locked);
+  $('rulesCfgList').innerHTML=RULES_META.map(m=>{
+    const r=acc.rules[m.id];
+    const col=CAT_COLORS[m.cat];
+    const inputs=m.params.map(p=>`
+      <div class="flex-1 min-w-[140px]">
+        <label class="text-[10px] text-zinc-500 uppercase tracking-wider">${p.label}</label>
+        <input class="tg-input mt-1 mono" id="p_${m.id}_${p.k}" value="${r.params[p.k]}" ${locked?'disabled':''} ${p.step?`step="${p.step}"`:''} onchange="updateParam('${m.id}','${p.k}',this.value)">
+      </div>`).join('');
+    return `<div class="rule-cfg ${r.enabled?'enabled':''} flex flex-wrap md:flex-nowrap items-start gap-4" id="rcfg_${m.id}">
+      <div class="flex items-start gap-4 flex-1 min-w-[240px]">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center text-lg shrink-0 bg-${col}-500/15">${m.icon}</div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap"><h3 class="font-semibold text-sm">${m.name}</h3><span class="tag tag-${col} !text-[9px]">${CAT_LABELS[m.cat]}</span></div>
+          <p class="text-zinc-500 text-xs mt-1 leading-relaxed">${m.desc}</p>
+        </div>
+      </div>
+      <div class="params flex gap-3 flex-wrap flex-[1.2]">${inputs}</div>
+      <button class="tg-toggle ${r.enabled?'on':''}" ${locked?'disabled':''} onclick="toggleRule('${m.id}')" aria-label="toggle"></button>
+    </div>`}).join('');
+}
+function toggleRule(id){
+  const acc=currentAccount(); if(!acc||rulesLocked(acc)) return;
+  acc.rules[id].enabled=!acc.rules[id].enabled; save(); renderRulesCfg(); updateGuardTag();
+  toast(acc.rules[id].enabled?RULES_META.find(r=>r.id===id).name+' enabled':'Rule disabled', acc.rules[id].enabled?'green':'yellow');
+}
+function updateParam(id,k,v){
+  const acc=currentAccount(); if(!acc) return;
+  const n=parseFloat(v);
+  acc.rules[id].params[k]=isNaN(n)?v:n; save();
+}
+function enableRecommended(){
+  const acc=currentAccount(); if(!acc){toast('Add an account first','yellow');return}
+  if(rulesLocked(acc)){toast('Rules locked for today','red');return}
+  ['trailingDD','maxLossTrade','maxFloat','dailyLoss','maxPositions','lossStreak','emotional'].forEach(id=>acc.rules[id].enabled=true);
+  save(); renderRulesCfg(); updateGuardTag(); toast('Recommended protection pack enabled — 7 rules live.','green');
+}
+function saveRules(notify){
+  const acc=currentAccount(); if(!acc) return;
+  if(rulesLocked(acc)){toast('Already locked for this session.','yellow');return}
+  acc.lockedUntil=Date.now()+60*1000; // demo: locks for current session (simulated short)
+  save(); renderRulesCfg(); updateGuardTag();
+  pushAlert(acc,'green','Rules Locked In','All enabled rules are now enforced. No overrides until next session.');
+  if(notify) toast('Rules locked & enforced. No overrides — by design.','green');
+}
+
+/* ══════════ TRADING ENGINE ══════════ */
+function accountEquity(acc){ return acc.balance + acc.positions.reduce((s,p)=>s+posPnl(acc,p),0); }
+function posPnl(acc,p){
+  const m=SYMBOLS[p.sym]; if(!m) return 0;
+  const diff=p.side==='buy'?(m.price-p.openPrice):(p.openPrice-m.price);
+  return diff * p.lots * m.pip * 10;
+}
+function pushAlert(acc,type,title,msg){
+  acc.alerts.unshift({ts:Date.now(),type,title,msg});
+  if(acc.alerts.length>80) acc.alerts.length=80;
+  save(); renderAlertsUI();
+}
+function floatingLoss(acc){ return -Math.min(0, acc.positions.reduce((s,p)=>s+posPnl(acc,p),0)); }
+
+/* pre-trade interception */
+function canTrade(acc,sym,lots){
+  const R=id=>acc.rules[id];
+  const news=newsState(acc);
+  if(R('emotional').enabled && Date.now()<acc.cooldownUntil){
+    const left=Math.ceil((acc.cooldownUntil-Date.now())/1000);
+    return {ok:false,msg:`Emotional Trading Block — cooldown ${left}s left. Step away.`};
+  }
+  if(acc.blockedToday) return {ok:false,msg:'Trading blocked for today (daily loss limit). See you tomorrow.'};
+  if(R('lossStreak').enabled && acc.consecutiveLosses>=R('lossStreak').params.count)
+    return {ok:false,msg:`Loss Streak Block — ${acc.consecutiveLosses} consecutive losses. Trading paused.`};
+  if(R('maxPositions').enabled && acc.positions.length>=R('maxPositions').params.max)
+    return {ok:false,msg:`Max Positions — already ${acc.positions.length} open (limit ${R('maxPositions').params.max}).`};
+  if(R('maxLot').enabled && lots>R('maxLot').params.max)
+    return {ok:false,msg:`Max Lot — ${lots} lots exceeds cap of ${R('maxLot').params.max}.`};
+  const eq=accountEquity(acc);
+  if(R('maxMargin').enabled){
+    const perPos=eq*(R('maxMargin').params.limitPct/100)/Math.max(R('maxPositions').enabled?R('maxPositions').params.max:3,1);
+    if(lots*SYMBOLS[sym].pip*10*2>perPos*8) return {ok:false,msg:`Max Margin Usage — order rejected (margin ${R('maxMargin').params.limitPct}% cap).`};
+  }
+  if(R('tradingHours').enabled){
+    const [sh,sm]=R('tradingHours').params.start.split(':').map(Number);
+    const [eh,em]=R('tradingHours').params.end.split(':').map(Number);
+    const n=nowMins(); if(n<sh*60+sm||n>eh*60+em) return {ok:false,msg:`Trading Hours — outside window (${R('tradingHours').params.start}–${R('tradingHours').params.end}).`};
+  }
+  if(R('newsBlackout').enabled && news.blackout)
+    return {ok:false,msg:`News Blackout — ${news.name}. No trading ±${R('newsBlackout').params.minutes}m around release.`};
+  return {ok:true};
+}
+function placeOrder(side){
+  const acc=currentAccount();
+  if(!acc){toast('Add an account first','yellow');return}
+  const sym=$('ordSymbol').value, lots=parseFloat($('ordLots').value)||0.01;
+  const check=canTrade(acc,sym,lots);
+  if(!check.ok){ toast(check.msg,'red'); pushAlert(acc,'red','Order Blocked',check.msg); return }
+  const pos={id:'#'+Math.floor(100000+Math.random()*899999), sym, side, lots, openPrice:SYMBOLS[sym].price, ts:Date.now()};
+  acc.positions.push(pos); save();
+  pushAlert(acc,'blue','Order Executed',`${side.toUpperCase()} ${sym} ${lots} lots @ ${fmtNum(SYMBOLS[sym].price, sym==='EURUSD'||sym==='GBPUSD'?4:2)}`);
+  renderMonitor(); renderOverview();
+}
+function closePosition(acc,pid,reason){
+  const i=acc.positions.findIndex(p=>p.id===pid); if(i<0) return;
+  const p=acc.positions[i], pnl=posPnl(acc,p);
+  acc.balance+=pnl; acc.realizedToday+=pnl; acc.realizedWeek+=pnl;
+  acc.positions.splice(i,1);
+  if(pnl<0){ acc.consecutiveLosses++;
+    if(acc.rules.emotional.enabled){ acc.cooldownUntil=Date.now()+acc.rules.emotional.params.minutes*60000; }
+  } else acc.consecutiveLosses=0;
+  pushAlert(acc, pnl>=0?'green':'red', reason,
+    `${p.side.toUpperCase()} ${p.sym} ${p.lots} lots → ${pnl>=0?'+':''}${fmt$(pnl)}${pnl<0&&acc.rules.emotional.enabled?' • cooldown started':''}`);
+  save();
+}
+function closeAll(acc,reason){ [...acc.positions].forEach(p=>closePosition(acc,p.id,reason)); }
+
+/* continuous enforcement loop */
+function engineTick(){
+  // market random walk
+  Object.values(SYMBOLS).forEach(m=>{ m.price+= (Math.random()-0.5)*2*m.vol; if(m.price<0.0001)m.price=0.0001; });
+  const u=currentUser(); if(!u) return;
+  u.accounts.forEach(acc=>{
+    if(acc.positions.length===0 && !acc_blocked(acc)) {}
+    const R=id=>acc.rules[id];
+    // per-position rules
+    [...acc.positions].forEach(p=>{
+      const pnl=posPnl(acc,p);
+      if(R('maxLossTrade').enabled && pnl<=-R('maxLossTrade').params.limitUsd) closePosition(acc,p.id,'Max Loss Per Trade Breached');
+      else if(R('maxDuration').enabled && Date.now()-p.ts>R('maxDuration').params.minutes*60000) closePosition(acc,p.id,'Max Trade Duration');
+    });
+    // floating
+    if(R('maxFloat').enabled && floatingLoss(acc)>=R('maxFloat').params.limitUsd && acc.positions.length>0) closeAll(acc,'Max Floating Loss Breached');
+    // daily loss
+    if(R('dailyLoss').enabled && acc.realizedToday+floatingLoss(acc)*-1<=0){}
+    if(R('dailyLoss').enabled && (acc.realizedToday+Math.min(0,acc.positions.reduce((s,p)=>s+posPnl(acc,p),0))) <= -R('dailyLoss').params.limitUsd){
+      closeAll(acc,'Daily Loss Limit Breached');
+      acc.blockedToday=true;
+      pushAlert(acc,'red','Trading Blocked For Today','Daily loss limit reached. Guard locks until next session. No overrides.');
+      save();
+    }
+    // trailing drawdown
+    const eq=accountEquity(acc);
+    acc.peak=Math.max(acc.peak,eq);
+    if(R('trailingDD').enabled && acc.realizedWeek<=-R('weeklyCap').params.limitUsd){}
+    if(R('trailingDD').enabled && (acc.peak-eq)/acc.peak*100>=R('trailingDD').params.limitPct){
+      closeAll(acc,'Trailing Drawdown Breach');
+      acc.blockedToday=true; save();
+    }
+    // weekly cap
+    if(R('weeklyCap').enabled && acc.realizedWeek<=-R('weeklyCap').params.limitUsd){
+      closeAll(acc,'Weekly Loss Cap Hit'); acc.blockedToday=true; save();
+    }
+    acc.equityTrail.push(eq);
+    if(acc.equityTrail.length>240) acc.equityTrail.shift();
+  });
+  save(); tickUI();
+}
+function acc_blocked(acc){ return acc.blockedToday }
+
+/* news simulation: every ~4 min a news event starts; affects XAUUSD/EURUSD/GBPUSD */
+const NEWS_EVENTS=[{name:'NFP — USD',dur:60000,gap:240000},{name:'CPI — USD',dur:60000,gap:200000},{name:'FOMC Minutes',dur:90000,gap:300000}];
+function newsState(acc){
+  const cycle=NEWS_EVENTS[Math.floor(Date.now()/150000)%NEWS_EVENTS.length];
+  const t=Date.now()%150000;
+  const win=(acc.rules.newsBlackout?.params.minutes||15)*60000;
+  const startsAt=cycle.gap%150000;
+  const blackout=t>(startsAt-win)&&t<(startsAt+cycle.dur+win);
+  return {name:cycle.name, blackout, inSec:Math.max(0,(startsAt-t)/1000), liveNow:t>startsAt&&t<startsAt+cycle.dur};
+}
+
+/* ══════════ UI RENDERERS ══════════ */
+function renderAll(){ renderAccounts(); renderRulesCfg(); renderOverview(); renderMonitor(); renderAlertsUI(); updateGuardTag(); }
+
+function renderOverview(){
+  const acc=currentAccount();
+  if(!acc){
+    $('ovBalance').textContent='$0';$('ovEquity').textContent='$0';$('ovDaily').textContent='$0';$('ovRules').textContent='0/14';
+    $('ovPositions').innerHTML='<p class="text-zinc-600 text-sm py-6 text-center">Add an MT5 account from Accounts tab.</p>';
+    return;
+  }
+  const eq=accountEquity(acc);
+  $('ovBalance').textContent=fmt$(acc.balance);
+  $('ovEquity').textContent=fmt$(eq);
+  $('ovEquity').className='text-xl sm:text-2xl font-bold mono '+(eq>=acc.startBalance?'text-emerald-400':'text-red-400');
+  const d=acc.realizedToday+Math.min(0,acc.positions.reduce((s,p)=>s+posPnl(acc,p),0))+Math.max(0,acc.positions.reduce((s,p)=>s+Math.max(0,posPnl(acc,p)),0));
+  $('ovDaily').textContent=(d>=0?'+':'')+fmt$(d);
+  $('ovDaily').className='text-xl sm:text-2xl font-bold mono '+(d>=0?'text-emerald-400':'text-red-400');
+  const nr=RULES_META.filter(r=>acc.rules[r.id].enabled).length;
+  $('ovRules').textContent=nr+'/14';
+  $('ovPosCount').textContent=acc.positions.length+' OPEN';
+  drawCurve($('chartOverview'), acc.equityTrail, eq>=acc.startBalance?'#10b981':'#ef4444');
+  // positions mini
+  $('ovPositions').innerHTML=acc.positions.length===0
+    ? '<p class="text-zinc-600 text-sm py-6 text-center">No open positions</p>'
+    : acc.positions.map(p=>{
+        const pnl=posPnl(acc,p), m=SYMBOLS[p.sym];
+        return `<div class="flex items-center justify-between bg-[#0f0f12] rounded-lg px-3 py-2.5 border border-[#1f1f23]">
+          <span class="text-xs mono text-zinc-400">${p.id} <span class="text-white font-semibold">${p.sym}</span> ${p.side.toUpperCase()} ${p.lots}</span>
+          <span class="mono text-sm font-semibold ${pnl>=0?'text-emerald-400':'text-red-400'}">${pnl>=0?'+':''}${fmt$(pnl)}</span></div>`;
+      }).join('');
+  // recent alerts
+  const al=acc.alerts.slice(0,6);
+  $('ovAlerts').innerHTML=al.length===0
+    ? '<p class="text-zinc-600 text-sm py-6 text-center">No alerts yet — the guard is watching.</p>'
+    : al.map(a=>`<div class="flex items-start gap-3 bg-[#0f0f12] rounded-lg px-3 py-2.5 border border-[#1f1f23]">
+        <span class="tag tag-${a.type} shrink-0 mt-0.5">${a.type==='green'?'INFO':a.type==='blue'?'TRADE':a.type==='yellow'?'WARN':'BREACH'}</span>
+        <div class="min-w-0"><div class="text-xs font-semibold">${a.title}</div><div class="text-[11px] text-zinc-500 truncate">${a.msg}</div></div>
+        <span class="ml-auto text-[10px] text-zinc-600 mono shrink-0">${timeStr(a.ts)}</span></div>`).join('');
+}
+
+function renderMonitor(){
+  const acc=currentAccount();
+  if(!acc){ $('positionsTable').innerHTML='<tr><td colspan="9" class="text-center text-zinc-600 py-8 text-sm">Add an account to start monitoring.</td></tr>'; return }
+  const R=id=>acc.rules[id];
+  // rule status board
+  const dq=acc.realizedToday+Math.min(0,acc.positions.reduce((s,p)=>s+posPnl(acc,p),0));
+  const eq=accountEquity(acc);
+  const board=[
+    {k:'dailyLoss', label:'Daily Loss', used:Math.abs(Math.min(0,dq)), max:R('dailyLoss').params.limitUsd, on:R('dailyLoss').enabled},
+    {k:'maxFloat', label:'Floating Loss', used:floatingLoss(acc), max:R('maxFloat').params.limitUsd, on:R('maxFloat').enabled},
+    {k:'maxPositions', label:'Positions', used:acc.positions.length, max:R('maxPositions').params.max, on:R('maxPositions').enabled},
+    {k:'lossStreak', label:'Loss Streak', used:acc.consecutiveLosses, max:R('lossStreak').params.count, on:R('lossStreak').enabled},
+    {k:'trailingDD', label:'Drawdown', used:+((acc.peak-eq)/acc.peak*100).toFixed(2), max:R('trailingDD').params.limitPct, on:R('trailingDD').enabled, suffix:'%'},
+    {k:'emotional', label:'Cooldown', used:Math.max(0,(acc.cooldownUntil-Date.now())/1000).toFixed(0), max:R('emotional').params.minutes*60, on:R('emotional').enabled, suffix:'s', invert:true},
+    {k:'newsBlackout', label:'News', used:0, max:100, on:R('newsBlackout').enabled, news:true},
+    {k:'maxDuration', label:'Oldest Trade Age', used:acc.positions.length?(Date.now()-Math.min(...acc.positions.map(p=>p.ts)))/60000:0, max:R('maxDuration').params.minutes, on:R('maxDuration').enabled, suffix:'m'}
+  ];
+  $('ruleStatusBoard').innerHTML=board.map(b=>{
+    if(b.news){
+      const ns=newsState(acc);
+      const label=!b.on?'OFF':ns.liveNow?'NEWS LIVE':ns.blackout?'BLACKOUT':'NFP in '+Math.floor(ns.inSec/60)+'m';
+      const cl=!b.on?'tag-gray':ns.blackout?'tag-yellow':'tag-green';
+      return `<div class="bg-[#0f0f12] border border-[#1f1f23] rounded-xl p-3.5">
+        <div class="flex justify-between items-center mb-2"><span class="text-xs text-zinc-400 font-medium">News Blackout</span><span class="tag ${cl}">${b.on?label:'OFF'}</span></div>
+        <div class="eq-bar"><div class="eq-fill ${ns.blackout?'bg-yellow-500':'bg-emerald-500'}" style="width:${b.on?(ns.blackout?85:100-(ns.inSec/150)%100):0}%"></div></div>
+      </div>`;
+    }
+    const pct=b.on?Math.min(100,(b.used/b.max)*100):0;
+    const danger=b.on&&pct>=70;
+    const label=!b.on?'OFF':b.invert?(b.used>0?'ACTIVE':'READY'):(pct<50?'SAFE':pct<85?'WATCH':'DANGER');
+    const cl=!b.on?'tag-gray':label==='SAFE'||label==='READY'?'tag-green':label==='WATCH'||label==='ACTIVE'?'tag-yellow':'tag-red';
+    return `<div class="bg-[#0f0f12] border border-[#1f1f23] rounded-xl p-3.5">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs text-zinc-400 font-medium">${b.label}</span>
+        <span class="tag ${cl}">${label}</span>
+      </div>
+      <div class="eq-bar"><div class="eq-fill ${danger?'bg-red-500':pct>=50?'bg-yellow-500':'bg-emerald-500'}" style="width:${pct}%"></div></div>
+      <div class="mono text-[11px] text-zinc-500 mt-1.5">${b.used}${b.suffix||''} / ${b.max}${b.suffix||''}</div>
+    </div>`;
+  }).join('');
+  // positions table
+  $('monPosCount').textContent=acc.positions.length+' OPEN';
+  const fl=floatingLoss(acc);
+  $('monFloat').textContent='FLOAT LOSS −'+fmt$(fl).replace('−','').replace('$','$');
+  $('monFloat').className='tag '+(fl>0?'tag-red':'tag-green');
+  const dec=s=>(s==='EURUSD'||s==='GBPUSD')?4:2;
+  $('positionsTable').innerHTML=acc.positions.length===0
+    ? '<tr><td colspan="9" class="text-center text-zinc-600 py-8 text-sm">No open positions. Use the order ticket — every trade is intercepted by rules.</td></tr>'
+    : acc.positions.map(p=>{
+      const pnl=posPnl(acc,p), m=SYMBOLS[p.sym];
+      const age=Math.floor((Date.now()-p.ts)/1000);
+      return `<tr class="pos-row">
+        <td class="py-3 mono text-xs text-zinc-400">${p.id}</td>
+        <td class="py-3 font-semibold text-sm">${p.sym}</td>
+        <td class="py-3"><span class="tag ${p.side==='buy'?'tag-green':'tag-red'}">${p.side==='buy'?'BUY':'SELL'}</span></td>
+        <td class="py-3 text-right mono text-sm">${p.lots}</td>
+        <td class="py-3 text-right mono text-sm text-zinc-400">${fmtNum(p.openPrice,dec(p.sym))}</td>
+        <td class="py-3 text-right mono text-sm">${fmtNum(m.price,dec(p.sym))}</td>
+        <td class="py-3 text-right mono text-sm font-bold ${pnl>=0?'price-up':'price-down'}">${pnl>=0?'+':''}${fmt$(pnl)}</td>
+        <td class="py-3 text-right mono text-xs text-zinc-500">${Math.floor(age/60)}m${age%60}s</td>
+        <td class="py-3 text-right"><button class="btn-ghost !py-1 !px-2.5 text-[11px]" onclick="closePosition(currentAccount(),'${p.id}','Manual Close'),renderAll()">Close</button></td>
+      </tr>`}).join('');
+  // cooldown overlay on ticket
+  const cd=Date.now()<acc.cooldownUntil;
+  let ov=$('ticketCooldown');
+  if(cd && !ov){
+    ov=document.createElement('div');ov.id='ticketCooldown';ov.className='cooldown-overlay';
+    $('orderTicket').appendChild(ov);
+  }
+  if(ov){
+    const left=Math.ceil((acc.cooldownUntil-Date.now())/1000);
+    if(!cd) ov.remove();
+    else ov.innerHTML=`<div class="text-center px-6"><div class="tag tag-red mb-2 inline-block">EMOTIONAL BLOCK</div><div class="text-3xl font-extrabold mono" id="cdTimer">${left}s</div><p class="text-xs text-zinc-500 mt-1">Cooldown after loss. Breathe.</p></div>`;
+  }
+}
+function renderAlertsUI(){
+  const acc=currentAccount(); if(!acc) return;
+  const list=$('alertsList'); if(!list) return;
+  list.innerHTML=acc.alerts.length===0
+    ?'<p class="text-zinc-600 text-sm py-8 text-center">No enforcement events yet.</p>'
+    :acc.alerts.map(a=>`<div class="alert-row flex items-start gap-3 px-4 py-3">
+        <span class="tag tag-${a.type} shrink-0 mt-0.5">${a.type==='green'?'INFO':a.type==='blue'?'TRADE':a.type==='yellow'?'WARN':'BREACH'}</span>
+        <div class="min-w-0 flex-1"><div class="text-sm font-semibold">${a.title}</div><div class="text-xs text-zinc-500 mt-0.5">${a.msg}</div></div>
+        <span class="text-[11px] text-zinc-600 mono shrink-0">${timeStr(a.ts)}</span></div>`).join('');
+}
+function clearAlerts(){ const acc=currentAccount(); if(!acc) return; acc.alerts=[]; save(); renderAlertsUI(); renderOverview(); }
+
+/* ticker strip + periodic ui refresh */
+function renderTicker(){
+  const ts=$('tickerStrip'); if(!ts) return;
+  ts.innerHTML=Object.entries(SYMBOLS).slice(0,3).map(([k,m])=>{
+    const d=(k==='EURUSD'||k==='GBPUSD')?4:2;
+    return `<div class="ticker-chip"><span class="text-[11px] font-bold text-zinc-400">${k}</span><span class="mono text-xs text-emerald-400">${m.price.toFixed(d)}</span></div>`;
+  }).join('');
+}
+function tickUI(){
+  renderTicker();
+  const tab=document.querySelector('.app-tab:not(.hide)')?.id;
+  if(tab==='tab-overview') renderOverview();
+  if(tab==='tab-monitor') renderMonitor();
+  updateGuardTag();
+}
+
+/* settings */
+function saveSettings(){ const u=currentUser(); u.name=$('setName').value.trim()||u.name; $('sideName').textContent=u.name; save(); toast('Profile saved','green'); }
+function newSessionDay(){
+  const u=currentUser();
+  u.accounts.forEach(a=>{ a.realizedToday=0; a.consecutiveLosses=0; a.blockedToday=false; a.cooldownUntil=0; a.lockedUntil=null; a.closedToday=[]; a.equityTrail=[accountEquity(a)]; });
+  save(); renderAll(); toast('New trading day started — rules unlocked, counters reset.','blue');
+}
+function wipeAll(){ if(confirm('Delete ALL TradeGuard data?')){ localStorage.removeItem(LS_KEY); location.reload(); } }
+
+/* ══════════ BOOT ══════════ */
+buildLanding();
+runDemo();
+// symbol select in order ticket
+$('ordSymbol').innerHTML=Object.keys(SYMBOLS).map(s=>`<option>${s}</option>`).join('');
+$('ordSymbol').addEventListener('change',()=>tickOrderPrice());
+function tickOrderPrice(){ const s=$('ordSymbol').value,m=SYMBOLS[s]; $('ordPrice').value=m.price.toFixed((s==='EURUSD'||s==='GBPUSD')?4:2); }
+setInterval(tickOrderPrice,1000); tickOrderPrice();
+window.addEventListener('resize',()=>{drawCurve($('chartOverview'),currentAccount()?.equityTrail||[0]);});
+setInterval(engineTick,1500);
+if(currentUser()) enterApp();
+</script>
+</body>
+</html>
